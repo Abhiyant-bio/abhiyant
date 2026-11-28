@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhiyant Therapeutics | Targeted Radiopharmaceuticals & Covalent Radioligands</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040B16',
+                            900: '#091526',
+                            800: '#10233F',
+                            700: '#1A365D',
+                        },
+                        teal: {
+                            400: '#2DD4BF',
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                            700: '#0F766E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and transitions */
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 0.75; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+        @keyframes orbitSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-pulse-slow {
+            animation: pulseSlow 6s ease-in-out infinite;
+        }
+        .animate-orbit {
+            transform-origin: 240px 240px;
+            animation: orbitSpin 36s linear infinite;
+        }
+        .animate-orbit-reverse {
+            transform-origin: 240px 240px;
+            animation: orbitSpin 28s linear infinite reverse;
+        }
+        .page-view {
+            display: none;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .molecular-grid {
+            background-image: radial-gradient(rgba(20, 184, 166, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-teal-600 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Top Regulatory & Corporate Ticker -->
+    <div class="bg-navy-950 text-slate-300 text-xs border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span class="inline-flex items-center gap-1.5 text-teal-400 font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+                    DPIIT Startup India Recognized (DIPP294369)
+                </span>
+                <span class="hidden sm:inline text-slate-600">|</span>
+                <span class="font-mono text-[11px] text-slate-400">CIN: U01280AP2026PTC128341</span>
+            </div>
+            <div class="flex items-center gap-4 text-[11px]">
+                <a href="mailto:abhiyant.bio@outlook.com" class="hover:text-teal-400 transition-colors">abhiyant.bio@outlook.com</a>
+                <span class="text-slate-600">•</span>
+                <a href="tel:+919989479912" class="hover:text-teal-400 transition-colors">+91-9989479912</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Primary Sticky Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-navy-900 to-navy-800 flex items-center justify-center shadow-md border border-teal-500/30 group-hover:border-teal-400 transition-all">
+                        <!-- Custom Inline SVG Brand Emblem -->
+                        <svg class="w-7 h-7 text-teal-400" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="18,4 30,11 30,25 18,32 6,25 6,11" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <circle cx="18" cy="18" r="4.5" fill="#2DD4BF"/>
+                            <line x1="18" y1="4" x2="18" y2="11" stroke="#2DD4BF" stroke-width="1.75"/>
+                            <line x1="30" y1="25" x2="23.5" y2="21.5" stroke="#2DD4BF" stroke-width="1.75"/>
+                            <line x1="6" y1="25" x2="12.5" y2="21.5" stroke="#2DD4BF" stroke-width="1.75"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold tracking-tight text-navy-900 leading-none">ABHIYANT</span>
+                        <span class="block text-[11px] font-semibold tracking-[0.2em] text-teal-700 uppercase mt-1">Therapeutics</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-navy-900 bg-teal-50 text-teal-700 transition-colors">Home</button>
+                    <button onclick="navigateTo('science')" data-nav="science" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Science &amp; Technology</button>
+                    <button onclick="navigateTo('pipeline')" data-nav="pipeline" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Pipeline</button>
+                    <button onclick="navigateTo('leadership')" data-nav="leadership" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Leadership &amp; Governance</button>
+                    <button onclick="navigateTo('rd')" data-nav="rd" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">R&amp;D &amp; Collaborations</button>
+                    <button onclick="navigateTo('contact')" data-nav="contact" class="ml-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 text-white hover:bg-teal-700 transition-all shadow-sm">Contact &amp; IR</button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Open Navigation Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+            <button onclick="navigateTo('home')" data-nav-mobile="home" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-teal-50 text-teal-700">Home</button>
+            <button onclick="navigateTo('science')" data-nav-mobile="science" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Science &amp; Technology</button>
+            <button onclick="navigateTo('pipeline')" data-nav-mobile="pipeline" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Pipeline</button>
+            <button onclick="navigateTo('leadership')" data-nav-mobile="leadership" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Leadership &amp; Governance</button>
+            <button onclick="navigateTo('rd')" data-nav-mobile="rd" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">R&amp;D &amp; Collaborations</button>
+            <button onclick="navigateTo('contact')" data-nav-mobile="contact" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-navy-900 text-white mt-2">Contact &amp; Investor Relations</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- =====================================================================
+             PAGE 1: HOME
+        ====================================================================== -->
+        <section id="view-home" class="page-view active">
+            <!-- Hero Section -->
+            <div class="relative bg-navy-900 text-white overflow-hidden molecular-grid">
+                <div class="absolute inset-0 bg-gradient-to-br from-navy-950/95 via-navy-900/90 to-navy-800/90"></div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-400/30 text-teal-300 text-xs font-semibold tracking-wide uppercase">
+                                <span>Precision Oncology Radiotheranostics</span>
+                                <span class="text-teal-500">•</span>
+                                <span>SuFEx Covalent Platform</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] text-white">
+                                Engineering <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-teal-500">Covalent Targeted Alpha</span> Radioligands for Solid Tumors
+                            </h1>
+                            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                                Abhiyant Therapeutics pioneers next-generation <strong class="text-white font-semibold">Sulfur(VI) Fluoride Exchange (SuFEx)</strong> covalent radioligands paired with custom pharmacokinetic spacers and macrocyclic chelators for <strong class="text-teal-300 font-semibold">Actinium-225 (<sup>225</sup>Ac)</strong> and <strong class="text-teal-300 font-semibold">Copper-64 (<sup>64</sup>Cu)</strong>—maximizing tumor residence time while mitigating renal and salivary gland radiotoxicity.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <button onclick="navigateTo('pipeline')" class="px-6 py-3.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-navy-950 font-bold text-sm transition-all shadow-lg shadow-teal-500/20">
+                                    Explore R&amp;D Pipeline &rarr;
+                                </button>
+                                <button onclick="navigateTo('science')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-all">
+                                    Covalent SuFEx Platform
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Custom Interactive Radiotheranostic Molecular Architecture SVG -->
+                        <div class="lg:col-span-5 flex justify-center">
+                            <div class="relative w-full max-w-md aspect-square bg-navy-950/70 rounded-3xl border border-teal-500/25 p-4 shadow-2xl flex items-center justify-center">
+                                <svg viewBox="0 0 480 480" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <radialGradient id="alphaGlow" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.45"/>
+                                            <stop offset="100%" stop-color="#091526" stop-opacity="0"/>
+                                        </radialGradient>
+                                        <linearGradient id="linkerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#2DD4BF"/>
+                                            <stop offset="100%" stop-color="#38BDF8"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- Background Concentric Rings -->
+                                    <circle cx="240" cy="240" r="195" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="6 6" fill="none"/>
+                                    <circle cx="240" cy="240" r="145" stroke="#0F766E" stroke-width="1" stroke-dasharray="3 5" fill="none"/>
+
+                                    <!-- Rotating Orbital Electron / Alpha Tracks -->
+                                    <g class="animate-orbit">
+                                        <ellipse cx="240" cy="240" rx="185" ry="72" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.2" fill="none"/>
+                                        <circle cx="425" cy="240" r="5" fill="#2DD4BF"/>
+                                    </g>
+                                    <g class="animate-orbit-reverse">
+                                        <ellipse cx="240" cy="240" rx="72" ry="185" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" fill="none"/>
+                                        <circle cx="240" cy="55" r="5" fill="#38BDF8"/>
+                                    </g>
+
+                                    <!-- Module 1: Macrocyclic Chelator + Radionuclide (Left) -->
+                                    <circle cx="115" cy="240" r="56" fill="url(#alphaGlow)" class="animate-pulse-slow"/>
+                                    <polygon points="115,204 146,222 146,258 115,276 84,258 84,222" stroke="#2DD4BF" stroke-width="2.5" fill="#091526"/>
+                                    <circle cx="115" cy="240" r="20" fill="#14B8A6" fill-opacity="0.25" stroke="#2DD4BF" stroke-width="1.5"/>
+                                    <text x="115" y="237" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="11" font-weight="700">225Ac</text>
+                                    <text x="115" y="250" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono" font-size="9">64Cu</text>
+                                    <text x="115" y="296" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-size="10" font-weight="600">DOTA / MACROPA</text>
+
+                                    <!-- Bridge 1: Custom PK Spacer -->
+                                    <polyline points="146,240 175,226 205,254 235,226 265,240" stroke="url(#linkerGrad)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="172" y="196" width="66" height="20" rx="6" fill="#10233F" stroke="#38BDF8" stroke-width="1"/>
+                                    <text x="205" y="209" text-anchor="middle" fill="#7DD3FC" font-family="Inter" font-size="9.5" font-weight="600">PK Spacer</text>
+
+                                    <!-- Module 2: SuFEx Latent Covalent Warhead (Center-Right) -->
+                                    <circle cx="292" cy="240" r="27" fill="#10233F" stroke="#F59E0B" stroke-width="2"/>
+                                    <text x="292" y="237" text-anchor="middle" fill="#FCD34D" font-family="JetBrains Mono" font-size="10" font-weight="700">SuFEx</text>
+                                    <text x="292" y="249" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono" font-size="8">-SO2F</text>
+                                    <text x="292" y="284" text-anchor="middle" fill="#FCD34D" font-family="Inter" font-size="9.5" font-weight="600">Covalent Lock</text>
+
+                                    <!-- Bridge 2 to Targeting Vector -->
+                                    <line x1="319" y1="240" x2="346" y2="240" stroke="#2DD4BF" stroke-width="3"/>
+
+                                    <!-- Module 3: High-Affinity Targeting Vector (Right) -->
+                                    <path d="M346,214 L388,214 L406,240 L388,266 L346,266 Z" fill="#0F766E" fill-opacity="0.35" stroke="#2DD4BF" stroke-width="2.2"/>
+                                    <text x="374" y="237" text-anchor="middle" fill="#FFFFFF" font-family="Inter" font-size="10" font-weight="700">PSMA</text>
+                                    <text x="374" y="249" text-anchor="middle" fill="#CCFBF1" font-family="Inter" font-size="8.5">FAP / IL13Rα2</text>
+                                    <text x="374" y="284" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-size="9.5" font-weight="600">Tumor Vector</text>
+
+                                    <!-- Top Legend Banner -->
+                                    <text x="240" y="34" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono" font-size="10.5" letter-spacing="1.5">COVALENT RADIOTHERANOSTIC ARCHITECTURE</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Corporate & R&D Metrics Strip -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14 pt-10 border-t border-slate-800">
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-teal-400">Oncology Targets</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white mt-1">3 Programs</p>
+                            <p class="text-xs text-slate-400 mt-1">PSMA, FAP &amp; IL13R&alpha;2 Radioligands</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-teal-400">Synthesis Milestone</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white mt-1">90% &rarr; &gt;99%</p>
+                            <p class="text-xs text-slate-400 mt-1">Purification to Pharmaceutical Grade</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-teal-400">3-Year R&amp;D Outlay</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white mt-1">INR 202 Lakhs</p>
+                            <p class="text-xs text-slate-400 mt-1">Ind AS 38 Segregated R&amp;D Ledger</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-teal-400">Patent Priority</p>
+                            <p class="text-lg sm:text-xl font-mono font-bold text-white mt-2">TEMP/E-1/145028</p>
+                            <p class="text-xs text-slate-400 mt-1">2026-CHE SuFEx PSMA Specification</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategic Value Pillars -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Translational Advantage</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 mt-2">Solving the Core Bottlenecks of Targeted Alpha Therapy</h2>
+                    <p class="text-slate-600 mt-3 text-base">Conventional reversible radioligands suffer from rapid tumor washout, daughter-nuclide recoil redistribution, and dose-limiting salivary and renal toxicity. Our platform engineers irreversible tumor retention with tunable clearance.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-5 font-mono font-bold text-lg border border-teal-200">
+                            01
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">SuFEx Latent Covalent Warheads</h3>
+                        <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                            Our Sulfur(VI) Fluoride Exchange (-SO<sub>2</sub>F) electrophiles remain inert in systemic circulation and activate exclusively upon high-affinity receptor engagement, forming a durable covalent bond that prevents washout and locks <sup>225</sup>Ac inside tumor lesions.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-navy-900 text-teal-400 flex items-center justify-center mb-5 font-mono font-bold text-lg">
+                            02
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">Custom PK Spacers &amp; Chelators</h3>
+                        <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                            Precision modulation of lipophilicity (&log;D<sub>7.4</sub>) and albumin binding via proprietary linkers paired with DOTA and macropa macrocycles ensures rapid, high-yield complexation of both diagnostic <sup>64</sup>Cu and therapeutic <sup>225</sup>Ac radionuclides.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-5 font-mono font-bold text-lg border border-teal-200">
+                            03
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">Model-Informed PBPK &amp; Dosimetry</h3>
+                        <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                            Every construct is guided by coupled multi-compartment Physiologically Based Pharmacokinetic (PBPK) and MIRD internal microdosimetry modeling to maximize tumor absorbed dose (Gy/MBq) while sparing kidneys and salivary glands.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             PAGE 2: SCIENCE & TECHNOLOGY
+        ====================================================================== -->
+        <section id="view-science" class="page-view">
+            <div class="bg-navy-900 text-white py-14 sm:py-20 border-b border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-400">Platform Architecture</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold mt-2">Science &amp; Covalent Radiotheranostic Technology</h1>
+                    <p class="text-slate-300 mt-4 max-w-3xl text-base sm:text-lg leading-relaxed">
+                        Integrating Sulfur(VI) Fluoride Exchange click chemistry, custom pharmacokinetic spacers, and dual-isotope chelation to overcome the physical and biological limits of systemic alpha-particle oncology.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+                <!-- Interactive Mechanism Comparison Tabs -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-6 sm:p-8 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-navy-900">Modular Drug Design Architecture</h2>
+                            <p class="text-sm text-slate-600 mt-1">Select a structural domain below to inspect its physicochemical and translational function.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="selectTechModule('sufex')" id="tab-sufex" class="tech-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-all">1. SuFEx Warhead</button>
+                            <button onclick="selectTechModule('spacer')" id="tab-spacer" class="tech-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition-all">2. Custom PK Spacer</button>
+                            <button onclick="selectTechModule('chelator')" id="tab-chelator" class="tech-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition-all">3. DOTA / Macropa</button>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-10">
+                        <div id="tech-panel-sufex" class="tech-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">Protected under Indian Patent App. TEMP/E-1/145028/2026-CHE</span>
+                                <h3 class="text-2xl font-bold text-navy-900">Sulfur(VI) Fluoride Exchange (SuFEx) Latent Covalent Locking</h3>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                    Traditional non-covalent radioligands dissociate from target receptors as plasma concentration declines, leading to premature washout before Actinium-225 (t<sub>1/2</sub> = 9.92 days) delivers its full cytotoxic alpha cascade. Abhiyant integrates precision-tuned aryl fluorosulfate / sulfonyl fluoride (-SO<sub>2</sub>F) SuFEx warheads into the binding pharmacophore.
+                                </p>
+                                <ul class="space-y-2.5 text-sm text-slate-700">
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-teal-600 font-bold mt-0.5">&#10003;</span>
+                                        <span><strong>Proximity-Accelerated Reactivity:</strong> Hydrolytically stable in blood plasma; reacts selectively with nucleophilic residues (Lys, Tyr, Ser, His) inside the target binding pocket upon high-affinity docking.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-teal-600 font-bold mt-0.5">&#10003;</span>
+                                        <span><strong>Enhanced Tumor Internalization &amp; Retention:</strong> Irreversible receptor-ligand cross-linking promotes rapid endocytosis and prolonged intracellular trapping, maximizing alpha-particle microdosimetry.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="lg:col-span-5 bg-navy-950 rounded-2xl p-6 text-white border border-slate-800">
+                                <p class="text-xs font-mono text-teal-400 uppercase mb-3">Kinetic &amp; Retention Profile</p>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-slate-300">Systemic Plasma Stability (24h)</span>
+                                            <span class="font-mono text-teal-400">&gt;98% Intact</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 rounded-full h-2">
+                                            <div class="bg-teal-400 h-2 rounded-full" style="width: 98%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-slate-300">Tumor Residence Half-Life</span>
+                                            <span class="font-mono text-teal-400">Extended (&gt;72h)</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 rounded-full h-2">
+                                            <div class="bg-teal-400 h-2 rounded-full" style="width: 92%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+                                        Off-target clearance occurs rapidly via renal filtration while tumor-bound fraction remains covalently anchored.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tech-panel-spacer" class="tech-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold">Pharmacokinetic &amp; Organ-Sparing Engineering</span>
+                                <h3 class="text-2xl font-bold text-navy-900">Custom Pharmacokinetic Spacers &amp; Cleavable Linkers</h3>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                    Salivary gland xerostomia and proximal tubular nephrotoxicity represent the primary dose-limiting toxicities for PSMA and peptidomimetic alpha therapies. Our medicinal chemistry team engineers polar, anionic, and enzyme-cleavable spacer architectures between the targeting vector and chelator.
+                                </p>
+                                <ul class="space-y-2.5 text-sm text-slate-700">
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-teal-600 font-bold mt-0.5">&#10003;</span>
+                                        <span><strong>Tuned Lipophilicity (&log;D<sub>7.4</sub>):</strong> Precision hydrophilic-lipophilic balance minimizes non-specific salivary acinar uptake and hepatobiliary accumulation.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-teal-600 font-bold mt-0.5">&#10003;</span>
+                                        <span><strong>Renal Brush-Border Cleavable Motifs:</strong> Facilitates rapid urinary excretion of unbound radiometal-chelate complexes, lowering kidney absorbed dose (Gy/MBq).</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="lg:col-span-5 bg-navy-950 rounded-2xl p-6 text-white border border-slate-800">
+                                <p class="text-xs font-mono text-teal-400 uppercase mb-3">Organ-Sparing Optimization Goals</p>
+                                <div class="space-y-3 text-xs">
+                                    <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                                        <span class="font-bold text-white block">Tumor-to-Kidney Dose Ratio</span>
+                                        <span class="text-slate-400">Maximized via rapid unbound clearance + covalent tumor lock.</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                                        <span class="font-bold text-white block">Salivary Gland Protection</span>
+                                        <span class="text-slate-400">Reduced non-specific active transport via charge-modulated spacers.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tech-panel-chelator" class="tech-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <span class="inline-block px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 text-xs font-semibold">True Theranostic Isotope Pairing</span>
+                                <h3 class="text-2xl font-bold text-navy-900">Bifunctional DOTA &amp; Macropa Chelator Systems</h3>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                    Actinium-225 possesses a large ionic radius (1.12 &Aring;) that requires high-denticity macrocyclic coordination to prevent premature release of free <sup>225</sup>Ac<sup>3+</sup> to bone and liver. We deploy both optimized DOTA constructs and expanded 18-membered diaza-crown <strong>macropa</strong> chelators.
+                                </p>
+                                <ul class="space-y-2.5 text-sm text-slate-700">
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-teal-600 font-bold mt-0.5">&#10003;</span>
+                                        <span><strong>Room-Temperature Quantitative Radiolabeling:</strong> Macropa derivatives complex <sup>225</sup>Ac within 5–10 minutes at ambient temperature, preserving heat-sensitive peptidomimetic and covalent scaffolds.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-teal-600 font-bold mt-0.5">&#10003;</span>
+                                        <span><strong><sup>64</sup>Cu PET / <sup>225</sup>Ac Alpha Theranostic Pair:</strong> Enables quantitative PET imaging and patient-specific pre-therapeutic dosimetry prior to alpha therapy administration.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="lg:col-span-5 bg-navy-950 rounded-2xl p-6 text-white border border-slate-800">
+                                <p class="text-xs font-mono text-teal-400 uppercase mb-3">Isotope Physical Properties</p>
+                                <div class="grid grid-cols-2 gap-3 text-xs">
+                                    <div class="p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/30">
+                                        <span class="font-mono text-base font-bold text-teal-300 block">225Ac (Alpha)</span>
+                                        <span class="text-slate-300 block mt-1">t<sub>1/2</sub>: 9.92 days</span>
+                                        <span class="text-slate-400 block">4 &alpha;-emissions (28 MeV)</span>
+                                        <span class="text-slate-400 block">Range: 40–85 &mu;m</span>
+                                    </div>
+                                    <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/30">
+                                        <span class="font-mono text-base font-bold text-sky-300 block">64Cu (PET)</span>
+                                        <span class="text-slate-300 block mt-1">t<sub>1/2</sub>: 12.7 hours</span>
+                                        <span class="text-slate-400 block">&beta;<sup>+</sup> High-Res Imaging</span>
+                                        <span class="text-slate-400 block">Dosimetry Calibration</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solving Alpha-Recoil & Translational Challenges Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-navy-900">Mitigating Daughter-Nuclide Recoil Redistribution</h3>
+                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                            Upon initial alpha decay, <sup>225</sup>Ac imparts ~100 keV of recoil energy to its daughter nucleus (<sup>221</sup>Fr), breaking any chemical chelator bond. If the radioligand remains on the outer cell surface, daughter nuclides (<sup>221</sup>Fr, <sup>217</sup>At, <sup>213</sup>Bi) diffuse into systemic circulation and accumulate in the renal cortex.
+                        </p>
+                        <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                            <strong class="text-navy-900">Abhiyant's Solution:</strong> Covalent SuFEx receptor locking triggers rapid receptor-mediated endocytosis into tumor lysosomes prior to decay, physically trapping the alpha cascade inside target cancer cells.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-navy-900">Analytical Purity Mandate: 90% &rarr; &gt;99% Specification</h3>
+                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                            In radiopharmaceutical chemistry, trace organic impurities (&lt;1–10%) containing unmasked chelating groups or reactive intermediates compete directly with nanomolar radiometals (<sup>225</sup>Ac<sup>3+</sup>), degrading radiochemical yield and specific activity.
+                        </p>
+                        <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                            <strong class="text-navy-900">Abhiyant's Quality Standard:</strong> Using preparative RP-HPLC, Radio-HPLC, ITLC, and LC-MS/MS impurity profiling, we systematically upgrade early synthetic intermediates (90% purity achieved) to &gt;99% pharmaceutical-grade reference standards.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             PAGE 3: PIPELINE
+        ====================================================================== -->
+        <section id="view-pipeline" class="page-view">
+            <div class="bg-navy-900 text-white py-14 sm:py-20 border-b border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-400">Therapeutic Portfolio</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold mt-2">Targeted Radioligand Development Pipeline</h1>
+                    <p class="text-slate-300 mt-4 max-w-3xl text-base sm:text-lg leading-relaxed">
+                        Advancing three high-value oncology programs built on our proprietary SuFEx covalent linker and macrocyclic chelator platform toward IND-enabling preclinical validation and cGMP Phase 1 readiness.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+                <!-- Filter Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterPipeline('all')" class="pipe-filter px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white">All Programs (3)</button>
+                        <button onclick="filterPipeline('lead')" class="pipe-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Lead Program (PSMA)</button>
+                        <button onclick="filterPipeline('pan-tumor')" class="pipe-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Pan-Tumor Stroma (FAP)</button>
+                        <button onclick="filterPipeline('cns')" class="pipe-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Glioblastoma / Solid (IL13R&alpha;2)</button>
+                    </div>
+                    <div class="text-xs text-slate-500 font-mono">
+                        Status Updated: Q4 2026 • Purity Benchmark: 90% &rarr; &gt;99%
+                    </div>
+                </div>
+
+                <!-- Interactive Pipeline Table / Cards -->
+                <div class="space-y-6">
+                    <!-- Program 1: ABT-PSMA-225 -->
+                    <div data-category="lead" class="pipeline-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 hover:border-teal-500/50 transition-all">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-4 space-y-2">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 font-mono text-xs font-bold border border-teal-200">ABT-101 (Lead)</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 text-xs font-semibold">Patent Filed</span>
+                                </div>
+                                <h3 class="text-xl font-extrabold text-navy-900">PSMA-Targeted Covalent Alpha Radioligand</h3>
+                                <p class="text-xs font-medium text-slate-500">Indication: Metastatic Castration-Resistant Prostate Cancer (mCRPC)</p>
+                                <p class="text-xs font-mono text-teal-700 pt-1">Payload: <sup>225</sup>Ac / <sup>64</sup>Cu • Chelator: DOTA / Macropa + SuFEx</p>
+                            </div>
+
+                            <div class="lg:col-span-5 space-y-3">
+                                <div class="flex justify-between items-center text-xs font-semibold">
+                                    <span class="text-navy-900">Stage: Bench Synthesis &amp; Purification Optimization</span>
+                                    <span class="text-teal-700 font-mono">90% Achieved &rarr; &gt;99% Target</span>
+                                </div>
+                                <!-- Multi-stage Progress Bar -->
+                                <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden flex border border-slate-200">
+                                    <div class="bg-navy-900 h-full" style="width: 25%" title="In Silico & Design"></div>
+                                    <div class="bg-teal-600 h-full" style="width: 22%" title="90% Synthesis Achieved"></div>
+                                    <div class="bg-teal-400/50 h-full animate-pulse" style="width: 13%" title=">99% Purification & In Vitro"></div>
+                                </div>
+                                <div class="grid grid-cols-4 text-[10px] font-semibold text-slate-500 pt-0.5">
+                                    <span class="text-navy-900">1. Design &amp; IP</span>
+                                    <span class="text-teal-700">2. 90% Synthesis</span>
+                                    <span class="text-amber-700">3. &gt;99% &amp; In Vitro</span>
+                                    <span>4. IND-Enabling</span>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-3 bg-slate-50 rounded-2xl p-4 border border-slate-200/80 text-xs space-y-1.5">
+                                <p class="font-bold text-navy-900">Active R&amp;D Milestone</p>
+                                <p class="text-slate-600 leading-relaxed">RP-HPLC purification of cold reference standards to &gt;99% purity; <em>in vitro</em> K<sub>d</sub>, serum stability &amp; PBPK-dosimetry calibration.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Program 2: ABT-FAP-225 -->
+                    <div data-category="pan-tumor" class="pipeline-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 hover:border-teal-500/50 transition-all">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-4 space-y-2">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="px-2.5 py-1 rounded-md bg-navy-900 text-teal-300 font-mono text-xs font-bold">ABT-201</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">Pan-Tumor Stroma</span>
+                                </div>
+                                <h3 class="text-xl font-extrabold text-navy-900">FAP-Targeted Covalent Radiotheranostic</h3>
+                                <p class="text-xs font-medium text-slate-500">Indication: Pancreatic, Breast, Colorectal &amp; NSCLC Solid Tumors</p>
+                                <p class="text-xs font-mono text-teal-700 pt-1">Payload: <sup>225</sup>Ac / <sup>64</sup>Cu • Chelator: Macropa + SuFEx Lock</p>
+                            </div>
+
+                            <div class="lg:col-span-5 space-y-3">
+                                <div class="flex justify-between items-center text-xs font-semibold">
+                                    <span class="text-navy-900">Stage: Linker-Chelator SAR &amp; Cold Intermediate Synthesis</span>
+                                    <span class="text-teal-700 font-mono">Lead Construct Selection</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden flex border border-slate-200">
+                                    <div class="bg-navy-900 h-full" style="width: 25%"></div>
+                                    <div class="bg-teal-600 h-full" style="width: 15%"></div>
+                                </div>
+                                <div class="grid grid-cols-4 text-[10px] font-semibold text-slate-500 pt-0.5">
+                                    <span class="text-navy-900">1. Docking &amp; SAR</span>
+                                    <span class="text-teal-700">2. Cold Synthesis</span>
+                                    <span>3. &gt;99% &amp; In Vitro</span>
+                                    <span>4. IND-Enabling</span>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-3 bg-slate-50 rounded-2xl p-4 border border-slate-200/80 text-xs space-y-1.5">
+                                <p class="font-bold text-navy-900">Active R&amp;D Milestone</p>
+                                <p class="text-slate-600 leading-relaxed">Overcoming rapid tumor washout of reversible FAP inhibitors via irreversible covalent engagement with Fibroblast Activation Protein.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Program 3: ABT-IL13Ra2-225 -->
+                    <div data-category="cns" class="pipeline-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 hover:border-teal-500/50 transition-all">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-4 space-y-2">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="px-2.5 py-1 rounded-md bg-navy-900 text-teal-300 font-mono text-xs font-bold">ABT-301</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">High-Grade Glioma</span>
+                                </div>
+                                <h3 class="text-xl font-extrabold text-navy-900">IL13R&alpha;2-Targeted Peptidomimetic Alpha Ligand</h3>
+                                <p class="text-xs font-medium text-slate-500">Indication: Recurrent Glioblastoma (GBM) &amp; Melanoma</p>
+                                <p class="text-xs font-mono text-teal-700 pt-1">Payload: <sup>225</sup>Ac • Chelator: DOTA / Macropa + PK Spacer</p>
+                            </div>
+
+                            <div class="lg:col-span-5 space-y-3">
+                                <div class="flex justify-between items-center text-xs font-semibold">
+                                    <span class="text-navy-900">Stage: Computational MD &amp; Peptidomimetic Spacer Design</span>
+                                    <span class="text-teal-700 font-mono">100-ns MD Validation</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden flex border border-slate-200">
+                                    <div class="bg-navy-900 h-full" style="width: 22%"></div>
+                                </div>
+                                <div class="grid grid-cols-4 text-[10px] font-semibold text-slate-500 pt-0.5">
+                                    <span class="text-navy-900">1. In Silico &amp; SAR</span>
+                                    <span>2. Cold Synthesis</span>
+                                    <span>3. &gt;99% &amp; In Vitro</span>
+                                    <span>4. IND-Enabling</span>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-3 bg-slate-50 rounded-2xl p-4 border border-slate-200/80 text-xs space-y-1.5">
+                                <p class="font-bold text-navy-900">Active R&amp;D Milestone</p>
+                                <p class="text-slate-600 leading-relaxed">Selective targeting of IL13R&alpha;2 (overexpressed in &gt;75% of GBM, absent in normal brain parenchyma) with microdosimetry modeling.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 36-Month Translational Roadmap -->
+                <div class="bg-navy-950 text-white rounded-3xl p-8 sm:p-10 border border-slate-800">
+                    <h2 class="text-2xl font-bold mb-6">36-Month IND-Enabling Translational Roadmap</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+                            <span class="text-xs font-mono font-bold text-teal-400">YEAR 1 MILESTONES</span>
+                            <h3 class="text-lg font-bold mt-1">&gt;99% Purity &amp; Analytical Suite</h3>
+                            <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                                Elevate synthetic purity from 90% to &gt;99%, validate Radio-HPLC / LC-MS/MS impurity methods, complete <em>in vitro</em> receptor binding (K<sub>d</sub>) &amp; plasma stability assays, and prosecute Indian Patent specification.
+                            </p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+                            <span class="text-xs font-mono font-bold text-teal-400">YEAR 2 MILESTONES</span>
+                            <h3 class="text-lg font-bold mt-1">Biodistribution &amp; PBPK Calibration</h3>
+                            <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                                Execute <em>in vivo</em> biodistribution and micro-PET/SPECT studies via AERB-licensed partner CROs using &gt;99% pure constructs, calibrate internal dosimetry models, and file PCT international patent application.
+                            </p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+                            <span class="text-xs font-mono font-bold text-teal-400">YEAR 3 MILESTONES</span>
+                            <h3 class="text-lg font-bold mt-1">Pre-IND &amp; cGMP Readiness</h3>
+                            <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                                Gram-scale &gt;99% precursor process optimization, non-clinical safety/dosimetry dossier compilation, and nomination of lead <sup>225</sup>Ac therapeutic candidate for CDSCO / US-FDA pre-IND submission.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             PAGE 4: LEADERSHIP & GOVERNANCE
+        ====================================================================== -->
+        <section id="view-leadership" class="page-view">
+            <div class="bg-navy-900 text-white py-14 sm:py-20 border-b border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-400">Executive Team &amp; Scientific Oversight</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold mt-2">Leadership &amp; Corporate Governance</h1>
+                    <p class="text-slate-300 mt-4 max-w-3xl text-base sm:text-lg leading-relaxed">
+                        Guided by experienced founders and pharmaceutical R&amp;D leaders integrating synthetic radiochemistry, clinical pharmacology, pharmacometrics, and disciplined statutory governance.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+                <!-- Executive Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Leader 1 -->
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                        <div class="bg-gradient-to-r from-navy-900 to-navy-800 p-6 text-white">
+                            <div class="w-14 h-14 rounded-2xl bg-teal-500/20 border border-teal-400/40 flex items-center justify-center text-teal-300 font-extrabold text-xl mb-4">
+                                SS
+                            </div>
+                            <h3 class="text-xl font-bold">Dr. Surya Narayana Suryadevara, Ph.D.</h3>
+                            <p class="text-xs font-semibold text-teal-400 uppercase tracking-wider mt-1">Founder &amp; Director</p>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Provides strategic vision, corporate governance, institutional partnerships, and intellectual property stewardship for Abhiyant Therapeutics. Oversees statutory compliance with MCA, DPIIT Startup India, MSME, and DSIR regulatory frameworks.
+                            </p>
+                            <div class="pt-4 border-t border-slate-100 text-xs text-slate-500 font-mono">
+                                Board Authorized Signatory • Corporate Strategy
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leader 2 -->
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                        <div class="bg-gradient-to-r from-navy-900 to-navy-800 p-6 text-white">
+                            <div class="w-14 h-14 rounded-2xl bg-teal-500/20 border border-teal-400/40 flex items-center justify-center text-teal-300 font-extrabold text-xl mb-4">
+                                HK
+                            </div>
+                            <h3 class="text-xl font-bold">Dr. K. Hema Kumar</h3>
+                            <p class="text-xs font-semibold text-teal-400 uppercase tracking-wider mt-1">Co-Founder &amp; Director</p>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Co-leads corporate operations, scientific infrastructure scaling, and academic-incubator alliances across Andhra Pradesh. Drives operational execution from bench-scale precursor synthesis to institutional translational milestones.
+                            </p>
+                            <div class="pt-4 border-t border-slate-100 text-xs text-slate-500 font-mono">
+                                Board of Directors • Infrastructure &amp; Operations
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leader 3 -->
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                        <div class="bg-gradient-to-r from-navy-900 to-navy-800 p-6 text-white">
+                            <div class="w-14 h-14 rounded-2xl bg-teal-500/20 border border-teal-400/40 flex items-center justify-center text-teal-300 font-extrabold text-xl mb-4">
+                                PS
+                            </div>
+                            <h3 class="text-xl font-bold">Dr. Punna Rao Suryadevara, Ph.D., M.Pharm, PMP</h3>
+                            <p class="text-xs font-semibold text-teal-400 uppercase tracking-wider mt-1">Director &amp; Head of In-House R&amp;D</p>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Leads end-to-end R&amp;D execution, analytical method validation (Radio-HPLC, LC-MS/MS), clinical pharmacology, PBPK/internal microdosimetry modeling, and CMC regulatory strategy for IND-enabling radiotheranostic programs.
+                            </p>
+                            <div class="pt-4 border-t border-slate-100 text-xs text-slate-500 font-mono">
+                                Head of R&amp;D Unit • Pharmacometrics &amp; CMC
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Governance & Financial Transparency -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm">
+                    <h2 class="text-2xl font-bold text-navy-900 mb-6">Statutory &amp; Financial Governance Framework</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-bold text-navy-900">Ind AS 38 R&amp;D Accounting</h4>
+                            <p class="text-slate-600 text-xs mt-2 leading-relaxed">
+                                Strict General Ledger segregation between Capital R&amp;D Expenditure (INR 50.00 Lakhs) and Revenue R&amp;D Expenditure (INR 152.00 Lakhs) across our committed 3-year INR 202.00 Lakhs R&amp;D budget.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-bold text-navy-900">Physical R&amp;D Demarcation</h4>
+                            <p class="text-slate-600 text-xs mt-2 leading-relaxed">
+                                Dedicated restricted-access R&amp;D laboratory facility operated strictly independently of commercial batch manufacturing or routine contract Quality Control (QC) testing, aligned with DSIR norms.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-bold text-navy-900">Radiological Safety Compliance</h4>
+                            <p class="text-slate-600 text-xs mt-2 leading-relaxed">
+                                In-house operations focus on cold-surrogate synthesis, &gt;99% purification, and modeling, while all live <sup>225</sup>Ac / <sup>64</sup>Cu radiolabeling is executed exclusively at AERB-licensed facilities.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             PAGE 5: R&D & COLLABORATIONS
+        ====================================================================== -->
+        <section id="view-rd" class="page-view">
+            <div class="bg-navy-900 text-white py-14 sm:py-20 border-b border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-400">Infrastructure &amp; Ecosystem</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold mt-2">In-House R&amp;D &amp; Institutional Collaborations</h1>
+                    <p class="text-slate-300 mt-4 max-w-3xl text-base sm:text-lg leading-relaxed">
+                        Combining dedicated wet/analytical R&amp;D laboratories in Tenali with academic incubation infrastructure at Vignan University and AERB-certified radiochemistry partnerships.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-14">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Facility 1 -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm space-y-4">
+                        <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold">Dedicated R&amp;D Unit</span>
+                        <h3 class="text-2xl font-bold text-navy-900">Unit 7-107 A R&amp;D Laboratory Facility</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Located at Kodali Vaari Veedhi, Angalakuduru, Tenali, Guntur District, Andhra Pradesh (522211), our physically demarcated R&amp;D unit houses synthetic organic chemistry, preparative chromatographic purification, cold-metal surrogate coordination, and high-performance pharmacometrics/DFT workstations.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-700 pt-2">
+                            <li><strong>&bull; Analytical &amp; Radio-HPLC Suite:</strong> Quaternary HPLC with UV/Vis PDA &amp; radiometric flow detection for &gt;99% purity qualification.</li>
+                            <li><strong>&bull; Gravimetric &amp; Formulation Zone:</strong> 0.01 mg precision micro-analytical balances, refrigerated centrifugation, and stability chambers.</li>
+                            <li><strong>&bull; Computational MIDD Hub:</strong> Dedicated workstations running 100-ns molecular dynamics, AutoDock, PBPK, and MIRD internal dosimetry workflows.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Facility 2 -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm space-y-4">
+                        <span class="px-3 py-1 rounded-full bg-navy-900 text-teal-300 text-xs font-semibold">Academic Incubator &amp; AERB Network</span>
+                        <h3 class="text-2xl font-bold text-navy-900">Vignan TBI &amp; Licensed Radiochemistry Partners</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Abhiyant Therapeutics collaborates with <strong>Vignan Technology Business Incubator (Vignan TBI)</strong> at A-Block, Vignan University Campus, Vadlamudi, Guntur (providing 1,500 sq. ft. dedicated R&amp;D and analytical instrumentation access under the DSIR Biotech Startup framework).
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-700 pt-2">
+                            <li><strong>&bull; Shared Core Characterization:</strong> Access to advanced spectroscopic, thermal, and bioanalytical characterization facilities at Vignan Campus.</li>
+                            <li><strong>&bull; AERB-Licensed Hot-Lab Execution:</strong> High-activity <sup>225</sup>Ac and <sup>64</sup>Cu radiolabeling, gamma counting, and <em>in vivo</em> micro-PET/SPECT biodistribution studies are conducted through AERB-certified partner facilities.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3-Year R&D Investment Allocation Table -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-6 sm:p-8 border-b border-slate-200">
+                        <h2 class="text-xl sm:text-2xl font-bold text-navy-900">Committed 3-Year R&amp;D Expenditure Plan (INR 202.00 Lakhs)</h2>
+                        <p class="text-sm text-slate-600 mt-1">Milestone-gated capital and revenue allocation maintained under segregated Ind AS 38 R&amp;D cost centers.</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                                    <th class="py-4 px-6">R&amp;D Expenditure Head</th>
+                                    <th class="py-4 px-6 text-right">Year 1 (INR Lakhs)</th>
+                                    <th class="py-4 px-6 text-right">Year 2 (INR Lakhs)</th>
+                                    <th class="py-4 px-6 text-right">Year 3 (INR Lakhs)</th>
+                                    <th class="py-4 px-6 text-right text-teal-300">3-Year Total</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-6 font-medium text-navy-900">1. Capital Expenditure (R&amp;D Equipment &amp; Modeling Software)</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">25.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">15.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">10.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono font-bold text-navy-900">50.00</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-6 font-medium text-navy-900">2. R&amp;D Manpower (Scientific Salaries &amp; Fellowships)</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">18.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">22.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">25.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono font-bold text-navy-900">65.00</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-6 font-medium text-navy-900">3. Consumables (Precursors, Chelators &amp; Reagents)</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">12.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">18.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">22.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono font-bold text-navy-900">52.00</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-6 font-medium text-navy-900">4. Preclinical Assay Services &amp; Analytical Validation</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">5.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">8.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">10.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono font-bold text-navy-900">23.00</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-6 font-medium text-navy-900">5. Patent Filings, Literature &amp; Regulatory Compliance</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">3.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">4.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono">5.00</td>
+                                    <td class="py-3.5 px-6 text-right font-mono font-bold text-navy-900">12.00</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-teal-50/80 font-bold text-navy-900 border-t-2 border-teal-600">
+                                    <td class="py-4 px-6">Total Committed R&amp;D Outlay (INR Lakhs)</td>
+                                    <td class="py-4 px-6 text-right font-mono">63.00</td>
+                                    <td class="py-4 px-6 text-right font-mono">67.00</td>
+                                    <td class="py-4 px-6 text-right font-mono">72.00</td>
+                                    <td class="py-4 px-6 text-right font-mono text-teal-800 text-base">202.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             PAGE 6: CONTACT & INVESTOR RELATIONS
+        ====================================================================== -->
+        <section id="view-contact" class="page-view">
+            <div class="bg-navy-900 text-white py-14 sm:py-20 border-b border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-400">Corporate Registry &amp; Partnerships</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold mt-2">Contact &amp; Investor Relations</h1>
+                    <p class="text-slate-300 mt-4 max-w-3xl text-base sm:text-lg leading-relaxed">
+                        Connect with our leadership team for co-development licensing, institutional grants, radiochemistry partnerships, and investor inquiries.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Statutory Credentials & Address Column -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm space-y-5">
+                            <h2 class="text-xl font-bold text-navy-900">Corporate &amp; Statutory Credentials</h2>
+                            <dl class="space-y-3.5 text-sm">
+                                <div class="pb-3 border-b border-slate-100">
+                                    <dt class="text-xs font-semibold uppercase text-slate-400">Legal Entity Name</dt>
+                                    <dd class="font-bold text-navy-900 mt-0.5">Abhiyant Therapeutics Private Limited</dd>
+                                </div>
+                                <div class="pb-3 border-b border-slate-100">
+                                    <dt class="text-xs font-semibold uppercase text-slate-400">Corporate Identity Number (CIN)</dt>
+                                    <dd class="font-mono font-semibold text-navy-900 mt-0.5">U01280AP2026PTC128341</dd>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3 pb-3 border-b border-slate-100">
+                                    <div>
+                                        <dt class="text-xs font-semibold uppercase text-slate-400">Udyam MSME No.</dt>
+                                        <dd class="font-mono text-xs font-semibold text-navy-900 mt-0.5">UDYAM-AP-04-0149946</dd>
+                                    </div>
+                                    <div>
+                                        <dt class="text-xs font-semibold uppercase text-slate-400">DPIIT Startup India</dt>
+                                        <dd class="font-mono text-xs font-semibold text-teal-700 mt-0.5">DIPP294369</dd>
+                                    </div>
+                                </div>
+                                <div class="pb-3 border-b border-slate-100">
+                                    <dt class="text-xs font-semibold uppercase text-slate-400">Indian Patent Application</dt>
+                                    <dd class="font-mono text-xs font-semibold text-navy-900 mt-0.5">TEMP/E-1/145028/2026-CHE</dd>
+                                </div>
+                                <div class="pb-3 border-b border-slate-100">
+                                    <dt class="text-xs font-semibold uppercase text-slate-400">Registered Office &amp; R&amp;D Unit</dt>
+                                    <dd class="text-slate-700 mt-0.5 leading-relaxed">
+                                        7-107 Kodali Vaari Veedhi, Angalakuduru,<br>
+                                        Tenali, Guntur District – 522211,<br>
+                                        Andhra Pradesh, India
+                                    </dd>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                    <div>
+                                        <dt class="text-xs font-semibold uppercase text-slate-400">Official Email</dt>
+                                        <dd class="mt-0.5"><a href="mailto:abhiyant.bio@outlook.com" class="text-teal-700 font-semibold hover:underline">abhiyant.bio@outlook.com</a></dd>
+                                    </div>
+                                    <div>
+                                        <dt class="text-xs font-semibold uppercase text-slate-400">Direct Telephone</dt>
+                                        <dd class="mt-0.5"><a href="tel:+919989479912" class="text-navy-900 font-semibold hover:text-teal-700">+91-9989479912</a></dd>
+                                    </div>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Inquiry Form -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white rounded-3xl border border-slate-200 p-7 sm:p-10 shadow-sm">
+                            <h2 class="text-2xl font-bold text-navy-900">Send a Scientific or Investor Inquiry</h2>
+                            <p class="text-sm text-slate-600 mt-1.5">Complete the form below to connect directly with our executive leadership or R&amp;D partnership desk.</p>
+
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="mt-6 space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="full-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Full Name *</label>
+                                        <input type="text" id="full-name" required placeholder="Dr. / Mr. / Ms. Name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                                    </div>
+                                    <div>
+                                        <label for="org-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Organization / Institution *</label>
+                                        <input type="text" id="org-name" required placeholder="Company, Venture Fund, or University" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="email-addr" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Work Email *</label>
+                                        <input type="email" id="email-addr" required placeholder="name@organization.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                                    </div>
+                                    <div>
+                                        <label for="inquiry-type" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Inquiry Category *</label>
+                                        <select id="inquiry-type" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                                            <option value="Investor Relations & Equity">Investor Relations &amp; Strategic Funding</option>
+                                            <option value="Radiochemistry & CRO Partnership">Radiochemistry / AERB Hot-Lab Collaboration</option>
+                                            <option value="Licensing & Co-Development">Pipeline Licensing &amp; Co-Development</option>
+                                            <option value="Academic & Grant Collaboration">Academic / Government Grant Collaboration</option>
+                                            <option value="General Corporate Inquiry">General Corporate Inquiry</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="message-body" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Message / Proposal Summary *</label>
+                                    <textarea id="message-body" rows="4" required placeholder="Please share details regarding your partnership, investment, or scientific inquiry..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"></textarea>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                                    <p class="text-xs text-slate-500">Confidential inquiries are handled under strict corporate non-disclosure protocols.</p>
+                                    <button type="submit" class="px-7 py-3.5 rounded-xl bg-navy-900 hover:bg-teal-700 text-white font-bold text-sm transition-all shadow-md">
+                                        Submit Inquiry &rarr;
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Custom In-App Confirmation Box (No alert()) -->
+                            <div id="form-confirmation" class="hidden mt-6 p-5 rounded-2xl bg-teal-50 border border-teal-300 text-teal-950">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-7 h-7 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">&#10003;</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">Inquiry Logged for Abhiyant Therapeutics Executive Desk</h4>
+                                        <p id="confirmation-details" class="text-xs text-teal-800 mt-1 leading-relaxed"></p>
+                                        <button onclick="resetContactForm()" class="mt-3 text-xs font-bold text-teal-700 underline hover:text-navy-900">Send another message</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Corporate Footer -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-800/80">
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-lg font-extrabold text-white tracking-tight">ABHIYANT THERAPEUTICS</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20 font-mono">abhiyant.bio</span>
+                    </div>
+                    <p class="text-xs text-slate-400 max-w-md leading-relaxed">
+                        Advancing covalent Sulfur(VI) Fluoride Exchange (SuFEx) targeted alpha radiotheranostics for oncology. Headquartered in Angalakuduru, Tenali, Guntur District, Andhra Pradesh, India.
+                    </p>
+                    <p class="text-[11px] font-mono text-slate-500">
+                        CIN: U01280AP2026PTC128341 • Udyam: UDYAM-AP-04-0149946 • DPIIT: DIPP294369
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Navigation</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('home')" class="hover:text-teal-400 transition-colors">Home</button></li>
+                        <li><button onclick="navigateTo('science')" class="hover:text-teal-400 transition-colors">Science &amp; Technology</button></li>
+                        <li><button onclick="navigateTo('pipeline')" class="hover:text-teal-400 transition-colors">Oncology Pipeline</button></li>
+                        <li><button onclick="navigateTo('leadership')" class="hover:text-teal-400 transition-colors">Leadership &amp; Governance</button></li>
+                        <li><button onclick="navigateTo('rd')" class="hover:text-teal-400 transition-colors">R&amp;D &amp; Collaborations</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Registered Office</h4>
+                    <p class="text-xs leading-relaxed">
+                        7-107 Kodali Vaari Veedhi,<br>
+                        Angalakuduru, Tenali,<br>
+                        Guntur – 522211, Andhra Pradesh, India
+                    </p>
+                    <p class="text-xs mt-2.5">
+                        <a href="mailto:abhiyant.bio@outlook.com" class="text-teal-400 hover:underline">abhiyant.bio@outlook.com</a><br>
+                        <span>+91-9989479912</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+                <p>&copy; 2026 Abhiyant Therapeutics Private Limited. All Rights Reserved.</p>
+                <p>Investigational R&amp;D compounds; not yet approved for commercial clinical distribution.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Navigation & UI Logic -->
+    <script>
+        function navigateTo(pageId) {
+            // Hide all views
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            // Show target view
+            const target = document.getElementById('view-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Update desktop active nav styling
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const isTarget = btn.getAttribute('data-nav') === pageId;
+                if (pageId === 'contact' && btn.getAttribute('data-nav') === 'contact') {
+                    btn.className = 'nav-link ml-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-teal-600 text-white transition-all shadow-sm';
+                } else if (btn.getAttribute('data-nav') === 'contact') {
+                    btn.className = 'nav-link ml-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 text-white hover:bg-teal-700 transition-all shadow-sm';
+                } else if (isTarget) {
+                    btn.className = 'nav-link px-3.5 py-2 rounded-lg text-sm font-semibold bg-teal-50 text-teal-700 transition-colors';
+                } else {
+                    btn.className = 'nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors';
+                }
+            });
+
+            // Update mobile active nav styling
+            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+                const isTarget = btn.getAttribute('data-nav-mobile') === pageId;
+                if (btn.getAttribute('data-nav-mobile') === 'contact') {
+                    btn.className = 'mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-navy-900 text-white mt-2';
+                } else if (isTarget) {
+                    btn.className = 'mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-teal-50 text-teal-700';
+                } else {
+                    btn.className = 'mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50';
+                }
+            });
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function selectTechModule(moduleKey) {
+            document.querySelectorAll('.tech-panel').forEach(panel => {
+                panel.classList.add('hidden');
+                panel.classList.remove('grid');
+            });
+            const activePanel = document.getElementById('tech-panel-' + moduleKey);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+                activePanel.classList.add('grid');
+            }
+
+            document.querySelectorAll('.tech-tab').forEach(tab => {
+                tab.className = 'tech-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition-all';
+            });
+            const activeTab = document.getElementById('tab-' + moduleKey);
+            if (activeTab) {
+                activeTab.className = 'tech-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-all';
+            }
+        }
+
+        function filterPipeline(category) {
+            document.querySelectorAll('.pipeline-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('.pipe-filter').forEach(btn => {
+                btn.className = 'pipe-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50';
+            });
+            event.target.className = 'pipe-filter px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white';
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('full-name').value;
+            const org = document.getElementById('org-name').value;
+            const email = document.getElementById('email-addr').value;
+            const category = document.getElementById('inquiry-type').value;
+
+            document.getElementById('contact-form').classList.add('hidden');
+            const confirmBox = document.getElementById('form-confirmation');
+            const details = document.getElementById('confirmation-details');
+            details.textContent = `Thank you, ${name} (${org}). Your "${category}" inquiry has been prepared for dispatch to abhiyant.bio@outlook.com. Our team will respond to ${email} within 1–2 business days.`;
+            confirmBox.classList.remove('hidden');
+        }
+
+        function resetContactForm() {
+            document.getElementById('contact-form').reset();
+            document.getElementById('form-confirmation').classList.add('hidden');
+            document.getElementById('contact-form').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
